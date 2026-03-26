@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <title>Cuentas</title>
+</head>
+<body>
+
+<h1>Cuentas</h1>
+
+<a th:href="@{/web/cuentas/nueva}">Nueva cuenta</a>
+
+<table border="1">
+    <tr>
+        <th>IBAN</th>
+        <th>Alias</th>
+        <th>Saldo</th>
+        <th>Acciones</th>
+    </tr>
+
+    <tr th:each="c : ${cuentas}">
+        <td th:text="${c.iban}"></td>
+        <td th:text="${c.alias}"></td>
+        <td th:text="${c.saldo}"></td>
+        <td>
+            <a th:href="@{'/web/cuentas/' + ${c.iban} + '/editar'}">Editar</a>
+            <a th:href="@{'/web/cuentas/' + ${c.iban} + '/borrar'}">Borrar</a>
+            <a th:href="@{'/web/cuentas/' + ${c.iban} + '/movimientos'}">Lista Movs</a>
+        </td>
+    </tr>
+</table>
+
+</body>
+</html>

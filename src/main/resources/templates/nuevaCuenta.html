@@ -1,0 +1,23 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <title>Nueva Cuenta</title>
+</head>
+<body>
+
+<h1>Nueva Cuenta</h1>
+
+<form th:action="@{/web/cuentas}" method="post" th:object="${cuenta}">
+    <label>IBAN:</label>
+    <input type="text" th:field="*{iban}" required>
+
+    <label>Alias:</label>
+    <input type="text" th:field="*{alias}" required>
+
+    <button type="submit">Guardar</button>
+</form>
+
+<a th:href="@{/web/cuentas}">Volver</a>
+
+</body>
+</html>

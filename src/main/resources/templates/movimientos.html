@@ -1,0 +1,26 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <title>Movimientos</title>
+</head>
+<body>
+
+<h1>Movimientos de <span th:text="${cuenta.iban}"></span></h1>
+
+<a th:href="@{'/web/cuentas/' + ${cuenta.iban} + '/movimientos/nuevo'}">Nuevo movimiento</a>
+<a th:href="@{/web/cuentas}">Volver</a>
+
+<table border="1">
+    <tr>
+        <th>Fecha</th>
+        <th>Importe</th>
+    </tr>
+
+    <tr th:each="m : ${movimientos}">
+        <td th:text="${#temporals.format(m.fechaHora, 'dd-MM-yyyy HH:mm')}"></td>
+        <td th:text="${m.importe}"></td>
+    </tr>
+</table>
+
+</body>
+</html>

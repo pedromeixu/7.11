@@ -1,0 +1,19 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <title>Nuevo Movimiento</title>
+</head>
+<body>
+
+<h1>Nuevo movimiento</h1>
+
+<form th:action="@{'/web/cuentas/' + ${iban} + '/movimientos'}" method="post">
+    <label>Importe:</label>
+    <input type="number" name="importe" step="0.01" required>
+    <button type="submit">Guardar</button>
+</form>
+
+<a th:href="@{'/web/cuentas/' + ${iban} + '/movimientos'}">Volver</a>
+
+</body>
+</html>
